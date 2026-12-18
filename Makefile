@@ -1,13 +1,15 @@
-.PHONY: build build-native build-wslc test vet
+.PHONY: build build-native build-docker build-wslc test vet
 
 ifeq ($(OS),Windows_NT)
-build: build-wslc
+build: build-docker
 else
 build: build-native
 endif
 
-build-wslc:
-	powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-wslc.ps1
+build-wslc: build-docker
+
+build-docker:
+	powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-docker.ps1
 
 build-native:
 	mkdir -p bin
