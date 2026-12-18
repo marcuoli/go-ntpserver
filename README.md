@@ -26,17 +26,19 @@ defer srv.Stop()
 go run ./cmd/ntpserver -listen 0.0.0.0:123
 ```
 
-## Build with WSLC
+## Build with Docker Desktop on Windows
 
-On Windows, the default build runs in the Go version declared by `go.mod` and writes the Linux executable to `bin/ntpserver`:
+Run `make build` or `powershell.exe -NoProfile -File scripts/build-docker.ps1`.
+The Windows wrapper uses the shared `tooling/powershell/Assert-DockerVmm.ps1`
+in the development tree, Docker VMM with 64 GiB, and the local
+`desktop-linux` context. Run the wrapper with `-Plan` to see the required
+Go 1.27.1 Bookworm image digest and output path offline. Load that exact
+image before building. The wrapper tests, vets and compiles for Linux amd64
+with CGO enabled and networking disabled in a disposable Linux filesystem.
 
-```powershell
-make build
-# Or run the wrapper directly:
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-wslc.ps1
-```
-
-This requires WSLC 2.9.3 or newer.
+The Windows build writes `V:\Development\go-ntpserver\artifacts\build\local\ntpserver`.
+The legacy `build-wslc` target and wrapper both delegate to this Docker build.
+On Linux, `make build` continues to use native Go and writes `bin/ntpserver`.
 
 ## Protocol
 
